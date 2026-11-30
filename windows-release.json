@@ -1,34 +1,34 @@
 {
-  "version": "1.4.2",
+  "version": "1.4.3",
   "channel": "preview",
-  "installerUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/desktop-v1.4.2/NIMELSSA-Vault-1.4.2.exe",
-  "sizeBytes": 67293184,
-  "sha256": "541f877849ec81feff2d6c8cefe856c78546ff8d87323857f08820987806eaea",
-  "releasedAt": "2026-11-13",
+  "installerUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/desktop-v1.4.3/NIMELSSA-Vault-1.4.3.exe",
+  "sizeBytes": 67565568,
+  "sha256": "95af6a7149edf6634b63d3685c72f06d9a54bd4b0d9c27ebb18d6b9b8fed71e1",
+  "releasedAt": "2026-11-30",
   "minWindows": "Windows 10/11 (64-bit)",
   "signed": false,
   "notesUrl": "windows-release-notes.html",
-  "releaseUrl": "https://github.com/isygold1/nimelssa-vault/releases/tag/desktop-v1.4.2",
-  "summary": "v1.4.2 adds a first-run Terms & Privacy gate, desktop sign-up, remembered sign-in emails, and offline library resume.",
+  "releaseUrl": "https://github.com/isygold1/nimelssa-vault/releases/tag/desktop-v1.4.3",
+  "summary": "v1.4.3 finishes the desktop-only polish: a determinate first run, grouped notifications, offline resume on network failures, and no separate launch splash.",
   "highlights": [
-    "First-run Terms & Privacy gate with the transparent NIMELSSA lockup and a progress bar before sign-in.",
-    "Sign up for a desktop account from the login page; recent emails autofill, passwords are never stored.",
-    "Reopen the app offline and continue from the saved library; signing out clears the cached snapshot.",
-    "The black brand splash panel is gone; the product splash now owns the progress bar."
+    "The first run now shows determinate install progress; sign-up suggests recent emails and submits with Enter.",
+    "Notifications are grouped by day with All/Unread filters, and Workspace stats and empty states use cleaner cards.",
+    "The separate splash window is gone; Terms/Login is the first paint, and the Windows installer shows the desktop terms.",
+    "Cached library resume now survives network failures, while rejected sign-ins still fail closed."
   ],
   "status": [
     "Preview, not stable: treat it as a working build for testing, not a final desktop release.",
     "Unsigned: Windows SmartScreen will warn until the installer is code-signed and builds reputation.",
-    "Real-device pass: tested end to end on a Dell Latitude E7240, 8 GB RAM, 128 GB SSD, Windows 11 Pro 25H2. The exact OS build number was not recorded.",
-    "Still pending: a second clean Windows 10/11 virtual machine, an upgrade install from an older desktop build, and the final code-signing choice."
+    "v1.4.2 was tested end to end on a Dell Latitude E7240, 8 GB RAM, 128 GB SSD, Windows 11 Pro 25H2; the 1.4.3 changes still need a clean Windows 10/11 VM and an upgrade-install pass.",
+    "Still pending: the second clean Windows 10/11 virtual machine and the final code-signing choice."
   ],
   "knownIssues": [
     "SmartScreen warns because the installer is unsigned.",
-    "Only one real Windows machine has been exercised end to end.",
-    "Clean Windows 10/11 VM and upgrade-install validation are still pending.",
+    "The 1.4.3 first-run changes have not been re-tested on a clean Windows 10/11 VM.",
+    "Upgrade-install validation is still pending.",
     "Offline resume requires one successful online library load on this machine.",
     "New desktop accounts still need admin approval before the library unlocks.",
     "desktop-parity is not merged, so desktop fixes can land separately from Android releases."
   ],
-  "commit": "815b8fa46ae07f3a7d4f08810138ec5e624fd27b"
+  "commit": "148b4ff25bda2e9463d7a1e29c0d3da732bd5a80"
 }
