@@ -1,21 +1,21 @@
 {
-  "version": "1.4.4",
-  "versionCode": 19,
-  "apkUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/v1.4.4/NIMELSSA-Vault-v1.4.4.apk",
-  "sizeBytes": 4691149,
+  "version": "1.4.5",
+  "versionCode": 20,
+  "apkUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/v1.4.5/NIMELSSA-Vault-v1.4.5.apk",
+  "sizeBytes": 4695773,
   "installedSizeLabel": "~18 MB",
-  "sha256": "b97d251b6c66bb7a586b48a2933f47e04492cf0f0c3b30a48e11e9f77e3d5242",
+  "sha256": "0093e4680e85b8cc5996305bb370dfb9909578fcb3c3a37ddbb594350ab4a311",
   "certSha1": "c6a59025ddc8ad47458d99b394607db97d2a887c",
-  "releasedAt": "2026-11-13",
+  "releasedAt": "2026-11-30",
   "minAndroid": "8.0",
   "minSdk": 26,
   "notesUrl": "release-notes.html",
   "forceAfterCancels": 3,
   "highlights": [
-    "feat(auth): remember the last three sign-in emails.",
-    "ui: live presence dot, grouped drawer, inventory chip counts."
+    "Maintenance release; no user-facing changes."
   ],
   "downloads": {
+    "1.4.5": 0,
     "1.4.4": 0,
     "1.4.3": 0,
     "1.4.2": 0,
