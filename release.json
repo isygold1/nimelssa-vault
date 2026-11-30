@@ -1,10 +1,10 @@
 {
-  "version": "1.4.6",
-  "versionCode": 21,
-  "apkUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/v1.4.6/NIMELSSA-Vault-v1.4.6.apk",
-  "sizeBytes": 4696297,
+  "version": "1.4.7",
+  "versionCode": 22,
+  "apkUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/v1.4.7/NIMELSSA-Vault-v1.4.7.apk",
+  "sizeBytes": 4705805,
   "installedSizeLabel": "~18 MB",
-  "sha256": "45bf4c89750cb0160fc69c1ebbbfddf57b81d171c4b6776262d743e4a66c3165",
+  "sha256": "584a8b9aa8ba5dbfa13b6053cbd71d56dba019a14e83e2abb2d2f646983a8188",
   "certSha1": "c6a59025ddc8ad47458d99b394607db97d2a887c",
   "releasedAt": "2026-11-30",
   "minAndroid": "8.0",
@@ -12,9 +12,11 @@
   "notesUrl": "release-notes.html",
   "forceAfterCancels": 3,
   "highlights": [
-    "fix(ui): restore the What's New card for 1.4.5."
+    "feat(rep-desk): open, rename and delete files from inventory chips.",
+    "fix(ui): match light-mode system bars and lock dialogs to the theme."
   ],
   "downloads": {
+    "1.4.7": 0,
     "1.4.6": 0,
     "1.4.5": 0,
     "1.4.4": 0,
