@@ -382,4 +382,150 @@
       trigger = null;
     });
   }
+
+  // The publisher rewrites index.html on every release, so the history cap
+  // lives here instead of in the markup. Publicly the list keeps the newest
+  // ten Android builds from v1.4.0 up and the newest ten Windows previews;
+  // the developer code reveals the full archive for the browser session.
+  const releaseHistory = $('.release-history');
+
+  if (releaseHistory) {
+    const DEVELOPER_CODE_HASH =
+      '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
+    const UNLOCK_KEY = 'nimelssa.devUnlocked';
+    const MIN_ANDROID = [1, 4, 0];
+    const HISTORY_LIMIT = 10;
+
+    const readVersion = (card) => {
+      const heading = $('h3', card);
+      const text = heading ? heading.textContent : '';
+      const match = text.match(/v?(\d+)\.(\d+)\.(\d+)/);
+      return match
+        ? [Number(match[1]), Number(match[2]), Number(match[3])]
+        : null;
+    };
+
+    const compareVersions = (a, b) => {
+      if (!a && !b) return 0;
+      if (!a) return 1;
+      if (!b) return -1;
+      return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+    };
+
+    const historyCards = $$('.release-history-card', releaseHistory);
+    const isWindowsCard = (card) =>
+      Boolean($('[data-download-label^="desktop-"]', card));
+    const newestFirst = (a, b) => compareVersions(readVersion(b), readVersion(a));
+
+    const androidCards = historyCards
+      .filter((card) => !isWindowsCard(card))
+      .sort(newestFirst);
+    const windowsCards = historyCards.filter(isWindowsCard).sort(newestFirst);
+
+    const keep = new Set([
+      ...androidCards
+        .filter((card) => compareVersions(readVersion(card), MIN_ANDROID) >= 0)
+        .slice(0, HISTORY_LIMIT),
+      ...windowsCards.slice(0, HISTORY_LIMIT),
+    ]);
+
+    let unlocked = false;
+    try {
+      unlocked = sessionStorage.getItem(UNLOCK_KEY) === '1';
+    } catch {
+      // Storage can be blocked; the unlock then lasts for this page only.
+    }
+
+    const applyHistoryCap = (showAll) => {
+      historyCards.forEach((card) => {
+        card.style.display = showAll || keep.has(card) ? '' : 'none';
+      });
+    };
+
+    applyHistoryCap(unlocked);
+
+    const gate = document.createElement('div');
+    gate.className = 'release-history-gate';
+    gate.style.cssText =
+      'display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px;';
+    gate.innerHTML =
+      '<button type="button" class="text-link" data-dev-toggle aria-expanded="false">Developer</button>' +
+      '<form data-dev-form style="display:none;flex-wrap:wrap;align-items:center;gap:8px;">' +
+      '<label for="release-dev-code" style="font-size:0.85rem;">code:</label>' +
+      '<input id="release-dev-code" data-dev-code type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" aria-label="Developer code" style="width:9rem;padding:0.45rem 0.6rem;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;">' +
+      '<button type="submit" class="btn btn-ghost">Unlock</button>' +
+      '<span data-dev-error role="alert" style="font-size:0.85rem;color:#dc2626;"></span>' +
+      '</form>' +
+      '<button type="button" class="text-link" data-dev-lock style="display:none;">Lock full history</button>';
+
+    releaseHistory.after(gate);
+
+    const toggle = $('[data-dev-toggle]', gate);
+    const form = $('[data-dev-form]', gate);
+    const input = $('[data-dev-code]', gate);
+    const error = $('[data-dev-error]', gate);
+    const lock = $('[data-dev-lock]', gate);
+
+    const setGateState = (open) => {
+      toggle.style.display = unlocked ? 'none' : '';
+      form.style.display = open && !unlocked ? 'flex' : 'none';
+      lock.style.display = unlocked ? '' : 'none';
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    setGateState(false);
+
+    toggle.addEventListener('click', () => {
+      const opening = form.style.display === 'none';
+      setGateState(opening);
+      if (opening) input.focus();
+    });
+
+    lock.addEventListener('click', () => {
+      unlocked = false;
+      try {
+        sessionStorage.removeItem(UNLOCK_KEY);
+      } catch {
+        // Nothing stored to clear.
+      }
+      applyHistoryCap(false);
+      error.textContent = '';
+      setGateState(false);
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      error.textContent = '';
+      const value = input.value.trim();
+      if (!value) return;
+
+      try {
+        const digest = await crypto.subtle.digest(
+          'SHA-256',
+          new TextEncoder().encode(value)
+        );
+        const hash = Array.from(new Uint8Array(digest))
+          .map((byte) => byte.toString(16).padStart(2, '0'))
+          .join('');
+
+        if (hash !== DEVELOPER_CODE_HASH) {
+          error.textContent = 'Wrong code.';
+          input.select();
+          return;
+        }
+
+        unlocked = true;
+        try {
+          sessionStorage.setItem(UNLOCK_KEY, '1');
+        } catch {
+          // Session-only unlock.
+        }
+        input.value = '';
+        applyHistoryCap(true);
+        setGateState(false);
+      } catch {
+        error.textContent = 'Unlock is unavailable in this browser.';
+      }
+    });
+  }
 })();
