@@ -1,10 +1,10 @@
 {
-  "version": "1.4.9",
-  "versionCode": 24,
-  "apkUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/v1.4.9/NIMELSSA-Vault-v1.4.9.apk",
-  "sizeBytes": 4714853,
+  "version": "1.5.0",
+  "versionCode": 25,
+  "apkUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/v1.5.0/NIMELSSA-Vault-v1.5.0.apk",
+  "sizeBytes": 4964689,
   "installedSizeLabel": "~18 MB",
-  "sha256": "0d78fa5ffc931567f0d291fa8ff8b744aad18a431e0659d28053ead951513318",
+  "sha256": "90acab8c346225c90f30eccc3262c4ace23201470dac2eac9af9983bc69ffd44",
   "certSha1": "c6a59025ddc8ad47458d99b394607db97d2a887c",
   "releasedAt": "2026-12-01",
   "minAndroid": "8.0",
@@ -12,11 +12,12 @@
   "notesUrl": "release-notes.html",
   "forceAfterCancels": 3,
   "highlights": [
-    "feat(rep-desk): add an attention summary under the header.",
-    "feat(rep-desk): cascade staff tools and name drawer attention queues.",
-    "fix(offline): make the storage meter truthful and cheap."
+    "fix(offline): pass the resource into downloadFile.",
+    "chore(release): bump to v1.5.0 (versionCode 25).",
+    "fix(viewer): use the Material star icon for the favourite action."
   ],
   "downloads": {
+    "1.5.0": 0,
     "1.4.9": 0,
     "1.4.8": 0,
     "1.4.7": 0,
