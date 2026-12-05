@@ -1,34 +1,32 @@
 {
-  "version": "1.4.3",
+  "version": "1.4.4",
   "channel": "preview",
-  "installerUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/desktop-v1.4.3/NIMELSSA-Vault-1.4.3.exe",
-  "sizeBytes": 67565568,
-  "sha256": "95af6a7149edf6634b63d3685c72f06d9a54bd4b0d9c27ebb18d6b9b8fed71e1",
-  "releasedAt": "2026-11-30",
+  "installerUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/desktop-v1.4.4/NIMELSSA-Vault-1.4.4.exe",
+  "sizeBytes": 67547136,
+  "sha256": "712a56b66ade5f0719211f5892d215bae807eb6b9edb118b223b19c0baa04c30",
+  "releasedAt": "2026-12-05",
   "minWindows": "Windows 10/11 (64-bit)",
   "signed": false,
   "notesUrl": "windows-release-notes.html",
-  "releaseUrl": "https://github.com/isygold1/nimelssa-vault/releases/tag/desktop-v1.4.3",
-  "summary": "v1.4.3 finishes the desktop-only polish: a determinate first run, grouped notifications, offline resume on network failures, and no separate launch splash.",
+  "releaseUrl": "https://github.com/isygold1/nimelssa-vault/releases/tag/desktop-v1.4.4",
+  "summary": "v1.4.4 delivers the complete PC reading experience: prioritised render queue with cancellation, two-page spread/cover mode, and PDFBox 3.0.8 upgrade — plus the full Phase 2 desktop reader feature set.",
   "highlights": [
-    "The first run now shows determinate install progress; sign-up suggests recent emails and submits with Enter.",
-    "Notifications are grouped by day with All/Unread filters, and Workspace stats and empty states use cleaner cards.",
-    "The separate splash window is gone; Terms/Login is the first paint, and the Windows installer shows the desktop terms.",
-    "Cached library resume now survives network failures, while rejected sign-ins still fail closed."
+    "Prioritised render queue: visible pages render before thumbnails; off-screen requests are cancelled when they leave the viewport; single daemon worker avoids PDFBox thread contention.",
+    "Two-page spread / cover mode: book layout with standalone cover page, even pages left / odd right, spread-aware fit-page, and spread stepping for prev/next navigation.",
+    "PDFBox 3.0.8: upgraded from 2.0.31; uses modern Loader API; Standard14Fonts fixtures; renderer, text, outline and encryption APIs verified.",
+    "Full Phase 2 reader: session restore, rotation, text search with jump list, outline/bookmarks, fit-page/custom zoom, Ctrl+wheel zoom, keyboard navigation (arrows, PageUp/Down, Home/End, +/−, Ctrl+0, Ctrl+F, F11, Esc), drag-to-pan when zoomed, copy page text, print, save copy/reveal, night mode, cancellable Drive downloads with progress/cancel.",
+    "Light theme, Material icons, in-app image viewer, scrollbars everywhere, slide-over nav drawer with scrim/Esc, login email recents with prefix filtering and ghost completion."
   ],
   "status": [
     "Preview, not stable: treat it as a working build for testing, not a final desktop release.",
     "Unsigned: Windows SmartScreen will warn until the installer is code-signed and builds reputation.",
-    "v1.4.2 was tested end to end on a Dell Latitude E7240, 8 GB RAM, 128 GB SSD, Windows 11 Pro 25H2; the 1.4.3 changes still need a clean Windows 10/11 VM and an upgrade-install pass.",
-    "Still pending: the second clean Windows 10/11 virtual machine and the final code-signing choice."
+    "Windows CI green on desktop-parity (push-triggered).",
+    "desktop-parity merged with desktop-ui at eddaf27; both branches now identical."
   ],
   "knownIssues": [
     "SmartScreen warns because the installer is unsigned.",
-    "The 1.4.3 first-run changes have not been re-tested on a clean Windows 10/11 VM.",
-    "Upgrade-install validation is still pending.",
-    "Offline resume requires one successful online library load on this machine.",
-    "New desktop accounts still need admin approval before the library unlocks.",
-    "desktop-parity is not merged, so desktop fixes can land separately from Android releases."
+    "Visual QA at 100/125/150% scaling still pending (splash hand-off, drawer layout, login email click-through, download naming, left-click menus).",
+    "New desktop accounts still need admin approval before the library unlocks."
   ],
-  "commit": "148b4ff25bda2e9463d7a1e29c0d3da732bd5a80"
+  "commit": "7b05d4473b9ed3b11184da2d81707d607d91a392"
 }
