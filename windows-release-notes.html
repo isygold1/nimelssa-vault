@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NIMELSSA Vault Desktop v1.4.4 Preview — Release Notes</title>
-  <meta name="description" content="Release notes for the NIMELSSA Vault Windows desktop preview v1.4.4.">
+  <title>NIMELSSA Vault Desktop v1.4.5 Preview — Release Notes</title>
+  <meta name="description" content="Release notes for the NIMELSSA Vault Windows desktop preview v1.4.5.">
   <link rel="icon" type="image/png" href="assets/img/crest.png">
   <link rel="apple-touch-icon" href="assets/img/crest.png">
   <link rel="manifest" href="site.webmanifest">
@@ -50,21 +50,21 @@
       <div class="container">
         <a class="back-link" href="index.html">← Back to NIMELSSA Vault</a>
         <p class="eyebrow">Windows desktop preview</p>
-        <h1 id="notes-title">NIMELSSA Vault Desktop <span class="text-accent" data-win-version>v1.4.4</span></h1>
-        <p class="notes-summary">v1.4.4 delivers the complete PC reading experience: prioritised render queue with cancellation, two-page spread/cover mode, and PDFBox 3.0.8 upgrade — plus the full Phase 2 desktop reader feature set.</p>
+        <h1 id="notes-title">NIMELSSA Vault Desktop <span class="text-accent" data-win-version>v1.4.5</span></h1>
+        <p class="notes-summary">v1.4.5 fixes the desktop launch and input bugs reported after v1.4.4: the brand splash is transparent, the image viewer stays inside the app, F11 works on every screen, and the reader page counter is a real input. It also adds a visible update card and raises the low-contrast greys.</p>
         <p class="notes-meta">
           <span class="status-dot" aria-hidden="true"></span>
           <span>Preview</span>
           <span class="meta-dot" aria-hidden="true">·</span>
-          <span>Released <span data-win-date>5 Dec 2026</span></span>
+          <span>Released <span data-win-date>6 Dec 2026</span></span>
           <span class="meta-dot" aria-hidden="true">·</span>
-          <span><span data-win-size>67.5 MB</span> installer</span>
+          <span><span data-win-size>67.6 MB</span> installer</span>
           <span class="meta-dot" aria-hidden="true">·</span>
           <span>Windows 10/11 (64-bit)</span>
           <span class="meta-dot" aria-hidden="true">·</span>
           <span>Unsigned</span>
           <span class="meta-dot" aria-hidden="true">·</span>
-          <span><span data-download-count="desktop-1.4.4">0</span> <span data-download-label="desktop-1.4.4">downloads</span></span>
+          <span><span data-download-count="desktop-1.4.5">0</span> <span data-download-label="desktop-1.4.5">downloads</span></span>
         </p>
       </div>
     </section>
@@ -82,8 +82,8 @@
 
           <section id="summary">
             <h2>Summary</h2>
-            <p>v1.4.4 delivers the complete PC reading experience: prioritised render queue with cancellation, two-page spread/cover mode, and PDFBox 3.0.8 upgrade — plus the full Phase 2 desktop reader feature set.</p>
-            <p>It was built from the <code>desktop-parity</code> branch at commit <code>7b05d4473b9ed3b11184da2d81707d607d91a392</code>. That branch has not been merged into <code>test3</code>.</p>
+            <p>v1.4.5 fixes the desktop launch and input bugs reported after v1.4.4: the brand splash is transparent, the image viewer stays inside the app, F11 works on every screen, and the reader page counter is a real input. It also adds a visible update card and raises the low-contrast greys.</p>
+            <p>It was built from the <code>desktop-parity</code> branch at commit <code>4f84feb0cbf5252f7d18274714cc7d58533d6f8b</code>. That branch has not been merged into <code>test3</code>.</p>
           </section>
 
           <section id="status">
@@ -91,15 +91,15 @@
             <ul>
               <li>Preview, not stable: treat it as a working build for testing, not a final desktop release.</li>
               <li>Unsigned: Windows SmartScreen will warn until the installer is code-signed and builds reputation.</li>
-              <li>Windows CI green on desktop-parity (push-triggered).</li>
-              <li>desktop-parity merged with desktop-ui at eddaf27; both branches now identical.</li>
+              <li>Windows CI green on desktop-parity at 61b1797; the installer is built as NIMELSSA-Vault-1.4.5.exe.</li>
+              <li>Windows visual QA is still pending for the transparent splash, F11 on a physical keyboard, PS/2 mouse and keyboard input, and drag panning.</li>
             </ul>
           </section>
 
           <section id="installation">
             <h2>Installation</h2>
             <ol>
-              <li>Download <code>NIMELSSA-Vault-1.4.4.exe</code> from the card on this page.</li>
+              <li>Download <code>NIMELSSA-Vault-1.4.5.exe</code> from the card on this page.</li>
               <li>Verify the SHA-256 with <code>certutil</code> before running it.</li>
               <li>Run the installer. If SmartScreen appears, choose <em>More info → Run anyway</em> only after the hash matches.</li>
               <li>Open NIMELSSA Vault and sign in with an approved account.</li>
@@ -110,8 +110,8 @@
           <section id="verify">
             <h2>Verify</h2>
             <p>Compare the full SHA-256 before running the installer:</p>
-            <code class="hash" data-win-sha>712a56b66ade5f0719211f5892d215bae807eb6b9edb118b223b19c0baa04c30</code>
-            <pre><code>certutil -hashfile NIMELSSA-Vault-1.4.4.exe SHA256</code></pre>
+            <code class="hash" data-win-sha>383605c040c3eae3d628a4f735da0793d120b65813785d092b8357ae4347f950</code>
+            <pre><code>certutil -hashfile NIMELSSA-Vault-1.4.5.exe SHA256</code></pre>
           </section>
 
           <section id="configuration">
@@ -128,7 +128,10 @@
             <h2>Known issues</h2>
             <ul>
               <li>SmartScreen warns because the installer is unsigned.</li>
-              <li>Visual QA at 100/125/150% scaling still pending (splash hand-off, drawer layout, login email click-through, download naming, left-click menus).</li>
+              <li>The transparent splash and splash-to-loader hand-off have not yet been visually verified on a physical Windows machine.</li>
+              <li>F11, built-in PS/2 input, drag panning, and 100/125/150% scaling still need a real-device pass.</li>
+              <li>The in-app update card appears only when a published release is newer than the installed build; v1.4.4 users should see it after this release is published.</li>
+              <li>Launching the installer while the app is still running may need a quit-first flow; this is not yet verified.</li>
               <li>New desktop accounts still need admin approval before the library unlocks.</li>
             </ul>
           </section>
@@ -170,19 +173,19 @@
         <aside class="notes-sidebar">
           <div class="notes-card" id="download">
             <p class="release-label"><span class="status-dot" aria-hidden="true"></span> Windows preview</p>
-            <p class="release-version" data-win-version>v1.4.4</p>
-            <p class="release-date">Released <span data-win-date>5 Dec 2026</span></p>
+            <p class="release-version" data-win-version>v1.4.5</p>
+            <p class="release-date">Released <span data-win-date>6 Dec 2026</span></p>
             <p class="release-meta">
-              <span><span data-win-size>67.5 MB</span> installer</span>
+              <span><span data-win-size>67.6 MB</span> installer</span>
               <span class="meta-dot" aria-hidden="true">·</span>
               <span>Windows 10/11 (64-bit)</span>
               <span class="meta-dot" aria-hidden="true">·</span>
               <span>Unsigned</span>
               <span class="meta-dot" aria-hidden="true">·</span>
-              <span><span data-download-count="desktop-1.4.4">0</span> <span data-download-label="desktop-1.4.4">downloads</span></span>
+              <span><span data-download-count="desktop-1.4.5">0</span> <span data-download-label="desktop-1.4.5">downloads</span></span>
             </p>
 
-            <a class="btn btn-primary btn-lg btn-block" href="https://github.com/isygold1/nimelssa-vault/releases/download/desktop-v1.4.4/NIMELSSA-Vault-1.4.4.exe" download data-win-download>
+            <a class="btn btn-primary btn-lg btn-block" href="https://github.com/isygold1/nimelssa-vault/releases/download/desktop-v1.4.5/NIMELSSA-Vault-1.4.5.exe" download data-win-download>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-download"/></svg>
               Download installer
             </a>
@@ -191,14 +194,14 @@
 
             <div class="checksum">
               <span class="checksum-label">SHA-256</span>
-              <code data-win-sha-short>712a56b6…4c30</code>
-              <button class="copy-btn" type="button" data-copy-win-sha data-full-sha="712a56b66ade5f0719211f5892d215bae807eb6b9edb118b223b19c0baa04c30" aria-label="Copy Windows SHA-256">
+              <code data-win-sha-short>383605c0…f950</code>
+              <button class="copy-btn" type="button" data-copy-win-sha data-full-sha="383605c040c3eae3d628a4f735da0793d120b65813785d092b8357ae4347f950" aria-label="Copy Windows SHA-256">
                 <svg class="icon copy-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-copy"/></svg>
                 <svg class="icon check-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"/></svg>
               </button>
             </div>
 
-            <a class="release-notes-link" href="https://github.com/isygold1/nimelssa-vault/releases/tag/desktop-v1.4.4" target="_blank" rel="noopener">View GitHub release
+            <a class="release-notes-link" href="https://github.com/isygold1/nimelssa-vault/releases/tag/desktop-v1.4.5" target="_blank" rel="noopener">View GitHub release
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-external"/></svg>
             </a>
           </div>

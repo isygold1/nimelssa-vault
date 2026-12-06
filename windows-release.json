@@ -1,32 +1,36 @@
 {
-  "version": "1.4.4",
+  "version": "1.4.5",
   "channel": "preview",
-  "installerUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/desktop-v1.4.4/NIMELSSA-Vault-1.4.4.exe",
-  "sizeBytes": 67547136,
-  "sha256": "712a56b66ade5f0719211f5892d215bae807eb6b9edb118b223b19c0baa04c30",
-  "releasedAt": "2026-12-05",
+  "installerUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/desktop-v1.4.5/NIMELSSA-Vault-1.4.5.exe",
+  "sizeBytes": 67592192,
+  "sha256": "383605c040c3eae3d628a4f735da0793d120b65813785d092b8357ae4347f950",
+  "releasedAt": "2026-12-06",
   "minWindows": "Windows 10/11 (64-bit)",
   "signed": false,
   "notesUrl": "windows-release-notes.html",
-  "releaseUrl": "https://github.com/isygold1/nimelssa-vault/releases/tag/desktop-v1.4.4",
-  "summary": "v1.4.4 delivers the complete PC reading experience: prioritised render queue with cancellation, two-page spread/cover mode, and PDFBox 3.0.8 upgrade — plus the full Phase 2 desktop reader feature set.",
+  "releaseUrl": "https://github.com/isygold1/nimelssa-vault/releases/tag/desktop-v1.4.5",
+  "summary": "v1.4.5 fixes the desktop launch and input bugs reported after v1.4.4: the brand splash is transparent, the image viewer stays inside the app, F11 works on every screen, and the reader page counter is a real input. It also adds a visible update card and raises the low-contrast greys.",
   "highlights": [
-    "Prioritised render queue: visible pages render before thumbnails; off-screen requests are cancelled when they leave the viewport; single daemon worker avoids PDFBox thread contention.",
-    "Two-page spread / cover mode: book layout with standalone cover page, even pages left / odd right, spread-aware fit-page, and spread stepping for prev/next navigation.",
-    "PDFBox 3.0.8: upgraded from 2.0.31; uses modern Loader API; Standard14Fonts fixtures; renderer, text, outline and encryption APIs verified.",
-    "Full Phase 2 reader: session restore, rotation, text search with jump list, outline/bookmarks, fit-page/custom zoom, Ctrl+wheel zoom, keyboard navigation (arrows, PageUp/Down, Home/End, +/−, Ctrl+0, Ctrl+F, F11, Esc), drag-to-pan when zoomed, copy page text, print, save copy/reveal, night mode, cancellable Drive downloads with progress/cancel.",
-    "Light theme, Material icons, in-app image viewer, scrollbars everywhere, slide-over nav drawer with scrim/Esc, login email recents with prefix filtering and ghost completion."
+    "Transparent brand splash: the undecorated window no longer paints a black rectangle behind the PNG; the artwork's alpha channel is the silhouette.",
+    "F11 fullscreen is handled at the main window, so it works on the workspace, reader, image viewer, and login screens.",
+    "Image viewer stays inside its viewport: clipped layer, bounded pan, zoom/pan re-clamped on resize, click-to-refocus, and reader-matching zoom and arrow-key panning.",
+    "Reader input parity: the page counter is a filled, selectable number field (Enter/blur commit, Ctrl+G), Home/End work, numpad +/- zoom, drag panning runs before list scrolling, and Ctrl+wheel zoom is handled early.",
+    "The nav drawer now actually blocks click-through, takes focus on open so Escape works immediately, and the shell shows a dismissible update card with Install/Later, progress, and ready states.",
+    "Grey-contrast pass in both themes: secondary labels, disabled nav rows, workspace type badges, and login ghost completion are easier to read."
   ],
   "status": [
     "Preview, not stable: treat it as a working build for testing, not a final desktop release.",
     "Unsigned: Windows SmartScreen will warn until the installer is code-signed and builds reputation.",
-    "Windows CI green on desktop-parity (push-triggered).",
-    "desktop-parity merged with desktop-ui at eddaf27; both branches now identical."
+    "Windows CI green on desktop-parity at 61b1797; the installer is built as NIMELSSA-Vault-1.4.5.exe.",
+    "Windows visual QA is still pending for the transparent splash, F11 on a physical keyboard, PS/2 mouse and keyboard input, and drag panning."
   ],
   "knownIssues": [
     "SmartScreen warns because the installer is unsigned.",
-    "Visual QA at 100/125/150% scaling still pending (splash hand-off, drawer layout, login email click-through, download naming, left-click menus).",
+    "The transparent splash and splash-to-loader hand-off have not yet been visually verified on a physical Windows machine.",
+    "F11, built-in PS/2 input, drag panning, and 100/125/150% scaling still need a real-device pass.",
+    "The in-app update card appears only when a published release is newer than the installed build; v1.4.4 users should see it after this release is published.",
+    "Launching the installer while the app is still running may need a quit-first flow; this is not yet verified.",
     "New desktop accounts still need admin approval before the library unlocks."
   ],
-  "commit": "7b05d4473b9ed3b11184da2d81707d607d91a392"
+  "commit": "4f84feb0cbf5252f7d18274714cc7d58533d6f8b"
 }
