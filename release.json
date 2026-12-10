@@ -1,22 +1,21 @@
 {
-  "version": "1.5.0",
-  "versionCode": 25,
-  "apkUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/v1.5.0/NIMELSSA-Vault-v1.5.0.apk",
-  "sizeBytes": 4964689,
+  "version": "1.5.1",
+  "versionCode": 26,
+  "apkUrl": "https://github.com/isygold1/nimelssa-vault/releases/download/v1.5.1/NIMELSSA-Vault-v1.5.1.apk",
+  "sizeBytes": 4966889,
   "installedSizeLabel": "~18 MB",
-  "sha256": "90acab8c346225c90f30eccc3262c4ace23201470dac2eac9af9983bc69ffd44",
+  "sha256": "5dc9776f2d567f3ddd722cab35698a3fafcfd0dcc4fe8481e811d0057a689583",
   "certSha1": "c6a59025ddc8ad47458d99b394607db97d2a887c",
-  "releasedAt": "2026-12-01",
+  "releasedAt": "2026-12-10",
   "minAndroid": "8.0",
   "minSdk": 26,
   "notesUrl": "release-notes.html",
   "forceAfterCancels": 3,
   "highlights": [
-    "fix(offline): pass the resource into downloadFile.",
-    "chore(release): bump to v1.5.0 (versionCode 25).",
-    "fix(viewer): use the Material star icon for the favourite action."
+    "fix(workspace): make the landscape grid scroll instead of shrinking."
   ],
   "downloads": {
+    "1.5.1": 0,
     "1.5.0": 0,
     "1.4.9": 0,
     "1.4.8": 0,
